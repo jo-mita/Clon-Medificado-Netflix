@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ CAMBIO 1: Nombre de la plataforma de "Netflix" a "CineStream" -->
+  <title>CineStream</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- ✏️ CAMBIO 2: Fuente cambiada de Martel Sans a Outfit + Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ████████████████████  NAVBAR  ████████████████████ -->
+<nav class="navbar">
+  <!-- ✏️ CAMBIO 3: Logo de texto "CineStream" con icono de cámara, reemplaza el SVG del logo de Netflix -->
+  <a href="#" class="nav-logo">
+    <span class="logo-icon">🎬</span>
+    <span class="logo-text">Cine<span class="logo-accent">Stream</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <!-- ✏️ CAMBIO 4: Nombres de los links del menú actualizados con nueva identidad -->
+    <li><a href="#" class="nav-link active">Inicio</a></li>
+    <li><a href="#" class="nav-link">Series</a></li>
+    <li><a href="#" class="nav-link">Películas</a></li>
+    <li><a href="#" class="nav-link">Estrenos</a></li>
+    <li><a href="#" class="nav-link">Mi Lista</a></li>
+    <li><a href="#" class="nav-link">Explorar</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="#" class="nav-icon" title="Buscar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </a>
+    <!-- ✏️ CAMBIO 5: "NIÑOS" cambiado a "KIDS" para look más internacional -->
+    <a href="#" class="nav-kids">KIDS</a>
+    <a href="#" class="nav-icon" title="Novedades">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </a>
+    <div class="nav-profile">
+      <!-- ✏️ CAMBIO 6: Imagen de avatar actualizada a una diferente -->
+      <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=CineStream&backgroundColor=b6e3f4" alt="Perfil" class="nav-avatar" />
+      <svg class="nav-caret" viewBox="0 0 10 6" fill="currentColor"><path d="M0 0l5 6 5-6z"/></svg>
+      <div class="nav-dropdown">
+        <div class="dropdown-profiles">
+          <a href="#" class="dropdown-profile">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=User1&backgroundColor=b6e3f4" alt="" />
+            <span>Usuario</span>
+          </a>
+          <a href="#" class="dropdown-profile">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Kids&backgroundColor=ffdfbf" alt="" />
+            <span>Kids</span>
+          </a>
+        </div>
+        <div class="dropdown-divider"></div>
+        <a href="#" class="dropdown-item">Administrar perfiles</a>
+        <a href="#" class="dropdown-item">Transferir perfil</a>
+        <a href="#" class="dropdown-item">Mi cuenta</a>
+        <a href="#" class="dropdown-item">Ayuda</a>
+        <div class="dropdown-divider"></div>
+        <!-- ✏️ CAMBIO 7: Texto de logout actualizado con el nombre CineStream -->
+        <a href="#" class="dropdown-item">Cerrar sesión en CineStream</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ████████████████████  HERO BANNER  ████████████████████ -->
+<section class="hero">
+  <div class="hero-bg">
+    <!-- ✏️ CAMBIO 8: Imagen del hero cambiada — ahora muestra "Oppenheimer" en lugar de Stranger Things -->
+    <img
+      src="https://image.tmdb.org/t/p/original/rLb2cwF3Pazuxaj0sRXQ037tGI1.jpg"
+      alt="Oppenheimer"
+      class="hero-img"
+    />
+    <div class="hero-gradient-side"></div>
+    <div class="hero-gradient-bottom"></div>
+  </div>
+
+  <div class="hero-content">
+    <!-- ✏️ CAMBIO 9: Título del hero cambiado a texto estilizado en lugar de imagen PNG -->
+    <div class="hero-title-text">Oppenheimer</div>
+    <div class="hero-meta">
+      <!-- ✏️ CAMBIO 10: Badge "Top 10" rediseñado con estilo propio de CineStream (sin imagen externa) -->
+      <span class="hero-rank">
+        <span class="cs-top-badge">TOP 1</span>
+        Nº 1 en Películas hoy
+      </span>
+    </div>
+    <p class="hero-desc">
+      La historia del físico J. Robert Oppenheimer y su papel en el desarrollo
+      de la bomba atómica durante la Segunda Guerra Mundial. Un thriller épico
+      sobre ciencia, poder y consecuencias.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-play">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><polygon points="5,3 19,12 5,21"/></svg>
+        Reproducir
+      </button>
+      <button class="btn-moreinfo">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Más información
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-right-controls">
+    <button class="hero-mute-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+    <span class="hero-maturity">18+</span>
+  </div>
+</section>
+
+<!-- ████████████████████  CONTENT ROWS  ████████████████████ -->
+<main class="rows-container">
+
+  <!-- ── ROW 1: Seguir viendo ── -->
+  <section class="row">
+    <h2 class="row-title">Seguir viendo para <span class="row-title-profile">Usuario</span></h2>
+    <div class="row-slider">
+      <div class="row-track">
+
+        <!-- ✏️ CAMBIO 11: Imágenes de las tarjetas de "Seguir viendo" actualizadas a fuentes TMDB confiables -->
+        <div class="card card-wide">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg" alt="Wednesday" />
+            <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+              </div>
+              <p class="ov-title">Wednesday</p>
+              <p class="ov-time">49 min restantes</p>
+              <div class="ov-tags"><span>Oscuro</span><span>Suspenso</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-wide">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg" alt="The Last of Us" />
+            <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+              </div>
+              <p class="ov-title">The Last of Us</p>
+              <p class="ov-time">38 min restantes</p>
+              <div class="ov-tags"><span>Dramático</span><span>Emotivo</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-wide">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w500/oXnomH3pF9rRR9LMXS6AMr5cHhA.jpg" alt="Severance" />
+            <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+              </div>
+              <p class="ov-title">Severance</p>
+              <p class="ov-time">12 min restantes</p>
+              <div class="ov-tags"><span>Suspenso</span><span>Sci-Fi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-wide">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w500/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg" alt="Squid Game" />
+            <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+              </div>
+              <p class="ov-title">Squid Game</p>
+              <p class="ov-time">25 min restantes</p>
+              <div class="ov-tags"><span>Intenso</span><span>Thriller</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-wide">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Breaking Bad" />
+            <div class="progress-bar"><div class="progress-fill" style="width:15%"></div></div>
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+              </div>
+              <p class="ov-title">Breaking Bad</p>
+              <p class="ov-time">51 min restantes</p>
+              <div class="ov-tags"><span>Intenso</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-wide">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w500/syfygbsXPPe3NXsRQSJYS6e7mBL.jpg" alt="Ozark" />
+            <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+              </div>
+              <p class="ov-title">Ozark</p>
+              <p class="ov-time">30 min restantes</p>
+              <div class="ov-tags"><span>Thriller</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ROW 2: Top 10 ── -->
+  <!-- ✏️ CAMBIO 12: Título del row Top 10 actualizado: "España" → "Latinoamérica" -->
+  <section class="row">
+    <h2 class="row-title">Los 10 más vistos en Latinoamérica hoy</h2>
+    <div class="row-slider">
+      <div class="row-track row-track-top10">
+
+        <div class="card card-top10">
+          <div class="top10-number">1</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg" alt="Squid Game" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">98% para ti</span><span class="ov-year">2021</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Intenso</span><span>Suspense</span><span>Drama coreano</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">2</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" alt="Stranger Things" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">97% para ti</span><span class="ov-year">2016</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Oscuro</span><span>Suspenso</span><span>Terror</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">3</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/9PFonBhy4cQy7Jz20NpMygczOkv.jpg" alt="Wednesday" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">95% para ti</span><span class="ov-year">2022</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Oscuro</span><span>Comedia</span><span>Suspenso</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">4</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg" alt="The Last of Us" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">96% para ti</span><span class="ov-year">2023</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Emotivo</span><span>Drama</span><span>Horror</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">5</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Breaking Bad" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">99% para ti</span><span class="ov-year">2008</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Intenso</span><span>Drama</span><span>Crimen</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">6</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg" alt="Arcane" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">100% para ti</span><span class="ov-year">2021</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Acción</span><span>Animación</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">7</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg" alt="Dark" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">94% para ti</span><span class="ov-year">2017</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Oscuro</span><span>Thriller</span><span>Sci-Fi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">8</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">97% para ti</span><span class="ov-year">2019</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Crimen</span><span>Drama</span><span>Comedia negra</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">9</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">93% para ti</span><span class="ov-year">2014</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Épico</span><span>Sci-Fi</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-top10">
+          <div class="top10-number">10</div>
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/vUUqzWa2LnHIVqkaKVn3IoMx3TY.jpg" alt="Peaky Blinders" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">91% para ti</span><span class="ov-year">2013</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Crimen</span><span>Drama</span><span>Oscuro</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ROW 3: Solo en CineStream ── -->
+  <!-- ✏️ CAMBIO 13: "Solo en Netflix" → "Solo en CineStream" -->
+  <section class="row">
+    <h2 class="row-title">Solo en <span class="row-title-brand">CineStream</span></h2>
+    <div class="row-slider">
+      <div class="row-track">
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" alt="Stranger Things" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">98% para ti</span><span class="ov-year">2016</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Oscuro</span><span>Suspenso</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/9PFonBhy4cQy7Jz20NpMygczOkv.jpg" alt="Wednesday" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">95% para ti</span><span class="ov-year">2022</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Oscuro</span><span>Comedia</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/oXnomH3pF9rRR9LMXS6AMr5cHhA.jpg" alt="Severance" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">96% para ti</span><span class="ov-year">2022</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Thriller</span><span>Sci-Fi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg" alt="Arcane" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">100% para ti</span><span class="ov-year">2021</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Animación</span><span>Acción</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/sHFlbKS3WLqMnp9t2ghADIJFnuQ.jpg" alt="The Bear" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">97% para ti</span><span class="ov-year">2022</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Drama</span><span>Comedia</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg" alt="Dark" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">94% para ti</span><span class="ov-year">2017</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Thriller</span><span>Misterio</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg" alt="Attack on Titan" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">98% para ti</span><span class="ov-year">2013</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Animación</span><span>Acción</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/syfygbsXPPe3NXsRQSJYS6e7mBL.jpg" alt="Ozark" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">93% para ti</span><span class="ov-year">2017</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Crimen</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ROW 4: Películas ── -->
+  <section class="row">
+    <h2 class="row-title">Películas de acción y aventura</h2>
+    <div class="row-slider">
+      <div class="row-track">
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg" alt="Dune 2" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">92% para ti</span><span class="ov-year">2024</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Épico</span><span>Sci-Fi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Oppenheimer" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">93% para ti</span><span class="ov-year">2023</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Drama</span><span>Historia</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">94% para ti</span><span class="ov-year">2014</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Sci-Fi</span><span>Épico</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers Endgame" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">90% para ti</span><span class="ov-year">2019</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Acción</span><span>Superhéroes</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" alt="Spider-Man No Way Home" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">93% para ti</span><span class="ov-year">2021</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Acción</span><span>Sci-Fi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">97% para ti</span><span class="ov-year">2019</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Drama</span><span>Crimen</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/sWgBv7LV2renciBe8ZaIiqHrFLe.jpg" alt="The Mandalorian" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">95% para ti</span><span class="ov-year">2019</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Sci-Fi</span><span>Acción</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/vUUqzWa2LnHIVqkaKVn3IoMx3TY.jpg" alt="Peaky Blinders" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button>
+                <button class="ov-btn">+</button>
+                <button class="ov-btn">👍</button>
+                <button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">91% para ti</span><span class="ov-year">2013</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Crimen</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ROW 5: Porque viste... ── -->
+  <section class="row">
+    <h2 class="row-title">Porque viste <em>Squid Game</em></h2>
+    <div class="row-slider">
+      <div class="row-track">
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/e2X6gPnzL1enFPg2AHCpzaFlEXE.jpg" alt="Succession" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">97% para ti</span><span class="ov-year">2018</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Drama</span><span>Sátira</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Breaking Bad" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">99% para ti</span><span class="ov-year">2008</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Crimen</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" alt="Parasite" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">97% para ti</span><span class="ov-year">2019</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Drama</span><span>Thriller</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/syfygbsXPPe3NXsRQSJYS6e7mBL.jpg" alt="Ozark" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">93% para ti</span><span class="ov-year">2017</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Thriller</span><span>Crimen</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg" alt="Dark" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">94% para ti</span><span class="ov-year">2017</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Thriller</span><span>Sci-Fi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg" alt="The Last of Us" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">96% para ti</span><span class="ov-year">2023</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Drama</span><span>Supervivencia</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/vUUqzWa2LnHIVqkaKVn3IoMx3TY.jpg" alt="Peaky Blinders" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">91% para ti</span><span class="ov-year">2013</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Crimen</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/oXnomH3pF9rRR9LMXS6AMr5cHhA.jpg" alt="Severance" />
+            <div class="card-overlay">
+              <div class="overlay-btns">
+                <button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button>
+              </div>
+              <div class="ov-meta"><span class="ov-match">96% para ti</span><span class="ov-year">2022</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Sci-Fi</span><span>Thriller</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ROW 6: Anime ── -->
+  <section class="row">
+    <h2 class="row-title">Anime</h2>
+    <div class="row-slider">
+      <div class="row-track">
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg" alt="Attack on Titan" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">98% para ti</span><span class="ov-year">2013</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Acción</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/fqldf2t8ztc9aiwn3k6mlX3tvRT.jpg" alt="Arcane" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">100% para ti</span><span class="ov-year">2021</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Animación</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/9PFonBhy4cQy7Jz20NpMygczOkv.jpg" alt="Wednesday" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">95% para ti</span><span class="ov-year">2022</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Oscuro</span><span>Teen</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/sWgBv7LV2renciBe8ZaIiqHrFLe.jpg" alt="The Mandalorian" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">95% para ti</span><span class="ov-year">2019</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Sci-Fi</span><span>Acción</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Oppenheimer" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">93% para ti</span><span class="ov-year">2023</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Historia</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg" alt="Squid Game" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">98% para ti</span><span class="ov-year">2021</span><span class="ov-hd">HD</span></div>
+              <div class="ov-tags"><span>Thriller</span><span>Drama</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">93% para ti</span><span class="ov-year">2014</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Sci-Fi</span><span>Aventura</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-thumb">
+            <img src="https://image.tmdb.org/t/p/w342/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers" />
+            <div class="card-overlay">
+              <div class="overlay-btns"><button class="ov-btn ov-play">▶</button><button class="ov-btn">+</button><button class="ov-btn">👍</button><button class="ov-btn ov-chevron">⌄</button></div>
+              <div class="ov-meta"><span class="ov-match">90% para ti</span><span class="ov-year">2019</span><span class="ov-hd">4K</span></div>
+              <div class="ov-tags"><span>Superhéroes</span><span>Acción</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ████████████████████  FOOTER  ████████████████████ -->
+<!-- ✏️ CAMBIO 14: Footer completamente actualizado con nombre CineStream, nuevo teléfono y links reorganizados -->
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="#" class="footer-contact">
+      <span>¿Preguntas? Llama al 800 CINE STREAM</span>
+    </a>
+    <div class="footer-links-grid">
+      <a href="#">Preguntas frecuentes</a>
+      <a href="#">Centro de ayuda</a>
+      <a href="#">Mi cuenta</a>
+      <a href="#">Prensa</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Aviso de privacidad</a>
+      <a href="#">Términos de uso</a>
+      <a href="#">Corporativo</a>
+      <a href="#">Trabaja con nosotros</a>
+      <a href="#">Cookies</a>
+      <a href="#">Aviso legal</a>
+      <a href="#">Solo en CineStream</a>
+      <a href="#">Velocidad de Internet</a>
+    </div>
+    <div class="footer-lang">
+      <button class="footer-lang-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Español
+      </button>
+    </div>
+    <p class="footer-copy">© 2025 CineStream. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>

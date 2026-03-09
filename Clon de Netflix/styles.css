@@ -1,0 +1,893 @@
+/* ═══════════════════════════════════════════════════════════
+   CINESTREAM — styles.css
+   Modificado desde Netflix Clone
+   Cambios de color, tipografía, logo y branding
+═══════════════════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* ✏️ CAMBIO CSS-1: Variables de color completamente nuevas
+   Original Netflix: --nf-red: #E50914 (rojo), negro puro
+   CineStream: color primario AZUL ELÉCTRICO #1A73E8 + acento DORADO #F5B800
+   Fondo: negro azulado profundo en lugar de negro puro */
+:root {
+  --cs-primary:    #1A73E8;       /* Azul eléctrico — antes era rojo Netflix */
+  --cs-accent:     #F5B800;       /* Dorado — color de acento nuevo */
+  --cs-black:      #0D0F14;       /* Negro azulado — antes #141414 */
+  --cs-dark:       #141720;       /* Antes #181818 */
+  --cs-dark2:      #1E2230;       /* Antes #232323 */
+  --cs-surface:    #252A3A;       /* Antes #2f2f2f */
+  --cs-border:     #303650;       /* Antes #404040 */
+  --cs-text:       #C8D0E0;       /* Texto principal — antes #e5e5e5, ahora ligeramente azulado */
+  --cs-muted:      #6B7594;       /* Antes #808080 */
+  --cs-white:      #ffffff;
+  --cs-green:      #00C896;       /* Verde más fresco — antes #46d369 */
+  --cs-nav-h:      68px;
+
+  /* ✏️ CAMBIO CSS-2: Fuente nueva — Outfit (moderna y limpia) + Playfair Display para acentos */
+  --cs-font: 'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --cs-font-display: 'Playfair Display', Georgia, serif;
+}
+
+body {
+  background-color: var(--cs-black);
+  color: var(--cs-text);
+  font-family: var(--cs-font);
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img { display: block; }
+a   { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--cs-font); border: none; }
+ul  { list-style: none; }
+
+/* Scrollbar — ✏️ CAMBIO CSS-3: color del scrollbar ahora azul */
+::-webkit-scrollbar              { width: 5px; height: 4px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--cs-primary); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover  { background: #4d94ff; }
+
+/* ═══════════════════════════
+   NAVBAR
+═══════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  height: var(--cs-nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  /* ✏️ CAMBIO CSS-4: Gradiente del navbar ahora parte de azul oscuro en lugar de negro puro */
+  background: linear-gradient(
+    180deg,
+    rgba(13,15,20,0.95) 0%,
+    rgba(13,15,20,0.6)  60%,
+    rgba(13,15,20,0)    100%
+  );
+  transition: background-color 0.4s;
+}
+
+.navbar:hover {
+  background: rgba(13,15,20,0.98);
+}
+
+/* ✏️ CAMBIO CSS-5: Logo completamente nuevo — texto con icono en lugar del SVG de Netflix */
+.nav-logo {
+  margin-right: 25px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.logo-text {
+  font-family: var(--cs-font);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--cs-white);
+  letter-spacing: -0.5px;
+}
+
+/* ✏️ CAMBIO CSS-6: "Stream" dentro del logo en color azul eléctrico */
+.logo-accent {
+  color: var(--cs-primary);
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+}
+.nav-link {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--cs-text);
+  padding: 4px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.nav-link:hover { color: var(--cs-white); }
+.nav-link.active {
+  font-weight: 700;
+  color: var(--cs-white);
+}
+
+/* Right side */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.nav-icon {
+  color: var(--cs-text);
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.nav-icon:hover { color: var(--cs-white); }
+
+/* ✏️ CAMBIO CSS-7: "KIDS" badge con color azul en lugar de blanco */
+.nav-kids {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cs-primary);
+  letter-spacing: 0.8px;
+  transition: color 0.15s;
+  border: 1px solid var(--cs-primary);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.nav-kids:hover {
+  color: var(--cs-white);
+  background: var(--cs-primary);
+}
+
+/* Profile dropdown */
+.nav-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nav-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  /* ✏️ CAMBIO CSS-8: Border azul en el avatar */
+  border: 2px solid var(--cs-primary);
+}
+
+.nav-caret {
+  width: 14px;
+  height: 14px;
+  color: var(--cs-text);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+/* ✏️ CAMBIO CSS-9: Dropdown con fondo azul oscuro en lugar de negro */
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -10px;
+  background: rgba(13,15,20,0.97);
+  border: 1px solid var(--cs-border);
+  border-radius: 6px;
+  min-width: 200px;
+  padding: 8px 0;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.nav-profile:hover .nav-dropdown { display: block; }
+.nav-profile:hover .nav-caret    { transform: rotate(180deg); }
+
+.nav-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 18px;
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--cs-border);
+}
+
+.dropdown-profiles {
+  padding: 6px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dropdown-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--cs-text);
+  padding: 3px 0;
+  transition: color 0.15s;
+}
+.dropdown-profile:hover { color: var(--cs-white); }
+.dropdown-profile img {
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--cs-border);
+  margin: 6px 0;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  color: var(--cs-text);
+  transition: color 0.15s;
+}
+.dropdown-item:hover { color: var(--cs-white); text-decoration: underline; }
+
+/* ═══════════════════════════
+   HERO
+═══════════════════════════ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 56.25vw;
+  max-height: 95vh;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+}
+
+/* ✏️ CAMBIO CSS-10: Gradiente lateral del hero ahora usa el negro azulado de CineStream */
+.hero-gradient-side {
+  position: absolute;
+  top: 0; left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(13,15,20,0.92) 0%,
+    rgba(13,15,20,0.6)  50%,
+    transparent 100%
+  );
+}
+
+.hero-gradient-bottom {
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(
+    to top,
+    #0D0F14 0%,
+    rgba(13,15,20,0.7) 50%,
+    transparent 100%
+  );
+}
+
+/* Hero content */
+.hero-content {
+  position: absolute;
+  bottom: 30%;
+  left: 4%;
+  z-index: 10;
+  max-width: 38%;
+  min-width: 300px;
+}
+
+/* ✏️ CAMBIO CSS-11: Título del hero ahora es texto tipográfico en lugar de imagen PNG */
+.hero-title-text {
+  font-family: var(--cs-font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--cs-white);
+  line-height: 1.1;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.7);
+  letter-spacing: -1px;
+}
+
+/* Hero rank badge */
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hero-rank {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cs-white);
+}
+
+/* ✏️ CAMBIO CSS-12: Badge "TOP 1" propio de CineStream — azul + dorado en lugar de imagen PNG de Netflix */
+.cs-top-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cs-primary);
+  color: var(--cs-white);
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  border-left: 3px solid var(--cs-accent);
+}
+
+.hero-desc {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--cs-text);
+  margin-bottom: 22px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Hero buttons */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ✏️ CAMBIO CSS-13: Botón "Reproducir" ahora en AZUL en lugar de blanco */
+.btn-play,
+.btn-moreinfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--cs-font);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn-play {
+  background: var(--cs-primary);
+  color: var(--cs-white);
+  box-shadow: 0 4px 20px rgba(26,115,232,0.4);
+}
+.btn-play:hover {
+  background: #3b8af0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(26,115,232,0.5);
+}
+
+.btn-moreinfo {
+  background: rgba(37,42,58,0.85);
+  color: var(--cs-white);
+  border: 1px solid var(--cs-border);
+}
+.btn-moreinfo:hover {
+  background: rgba(48,54,80,0.9);
+  transform: translateY(-1px);
+}
+
+/* Hero right controls */
+.hero-right-controls {
+  position: absolute;
+  bottom: 30%;
+  right: 4%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(50%);
+}
+
+.hero-mute-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.6);
+  color: var(--cs-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hero-mute-btn:hover {
+  border-color: var(--cs-white);
+  background: rgba(255,255,255,0.1);
+}
+
+/* ✏️ CAMBIO CSS-14: Badge de madurez con borde izquierdo azul en lugar de gris */
+.hero-maturity {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 2px 8px;
+  border-left: 3px solid var(--cs-primary);
+  background: rgba(37,42,58,0.7);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cs-white);
+}
+
+/* ═══════════════════════════
+   ROWS CONTAINER
+═══════════════════════════ */
+.rows-container {
+  position: relative;
+  z-index: 10;
+  margin-top: -120px;
+  padding-bottom: 60px;
+}
+
+/* ── Single row section ── */
+.row {
+  margin-bottom: 3vw;
+  padding: 0 4%;
+  position: relative;
+}
+
+/* ✏️ CAMBIO CSS-15: Títulos de las filas con fuente Outfit más moderna */
+.row-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cs-text);
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.15s;
+  letter-spacing: 0.2px;
+}
+.row-title:hover { color: var(--cs-white); }
+.row-title em     { font-style: italic; color: var(--cs-white); }
+.row-title-profile { color: var(--cs-accent); }  /* ✏️ Nombre de perfil en dorado */
+
+/* ✏️ CAMBIO CSS-16: Flecha del explore en azul en lugar de celeste */
+.row-title::after {
+  content: '›';
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--cs-primary);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.row:hover .row-title::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ✏️ CAMBIO CSS-17: Nombre de marca en filas ("Solo en CineStream") en color primario azul */
+.row-title-brand {
+  color: var(--cs-primary);
+  font-weight: 900;
+}
+
+/* ── Slider ── */
+.row-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.row-track {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 10px 0 14px 0;
+  margin: -10px 0 -14px 0;
+}
+.row-track::-webkit-scrollbar { display: none; }
+
+/* ─────────────────────────────────
+   CARDS
+───────────────────────────────── */
+
+.card {
+  flex: 0 0 auto;
+  width: 16.66%;
+  min-width: 130px;
+  max-width: 230px;
+  position: relative;
+  cursor: pointer;
+  scroll-snap-align: start;
+  border-radius: 6px;    /* ✏️ CAMBIO CSS-18: Bordes más redondeados (4px → 6px) */
+  overflow: visible;
+  transition: transform 0.3s ease, z-index 0s 0.3s;
+  z-index: 1;
+}
+
+.card:hover {
+  transform: scale(1.5);
+  z-index: 100;
+  transition: transform 0.3s ease, z-index 0s;
+}
+
+.card:first-child { transform-origin: left center; }
+.card:last-child  { transform-origin: right center; }
+
+.card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--cs-dark2);
+}
+
+.card-wide .card-thumb { aspect-ratio: 16/9; }
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.2s;
+}
+
+/* ✏️ CAMBIO CSS-19: Overlay de las cards con tinte azulado sutil */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13,15,20,0.97) 0%,
+    rgba(13,15,20,0.65) 40%,
+    transparent          70%
+  );
+  opacity: 0;
+  transition: opacity 0.2s 0.1s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px 8px 7px;
+  border-radius: 0 0 6px 6px;
+}
+.card:hover .card-overlay { opacity: 1; }
+
+/* Overlay buttons */
+.overlay-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.ov-btn {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  background: rgba(13,15,20,0.75);
+  color: var(--cs-white);
+  font-size: 0.68rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  flex-shrink: 0;
+  padding: 0;
+}
+.ov-btn:hover {
+  border-color: var(--cs-white);
+  background: rgba(37,42,58,0.95);
+  transform: scale(1.08);
+}
+
+/* ✏️ CAMBIO CSS-20: Botón play de las cards en AZUL en lugar de blanco */
+.ov-btn.ov-play {
+  background: var(--cs-primary);
+  color: var(--cs-white);
+  border-color: var(--cs-primary);
+  font-size: 0.75rem;
+}
+.ov-btn.ov-play:hover { background: #3b8af0; border-color: #3b8af0; }
+
+.ov-btn.ov-chevron { margin-left: auto; }
+
+/* Meta inside overlay */
+.ov-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+/* ✏️ CAMBIO CSS-21: Porcentaje de match ahora en verde más vibrante */
+.ov-match { color: var(--cs-green); font-size: 0.65rem; font-weight: 700; }
+.ov-year  { color: var(--cs-text);  font-size: 0.62rem; }
+.ov-hd {
+  border: 1px solid var(--cs-border);
+  border-radius: 2px;
+  padding: 0px 4px;
+  font-size: 0.55rem;
+  color: rgba(200,208,224,0.7);
+}
+
+.ov-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cs-white);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ov-time {
+  font-size: 0.6rem;
+  color: var(--cs-muted);
+  margin-bottom: 4px;
+}
+
+.ov-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.ov-tags span {
+  font-size: 0.58rem;
+  color: rgba(200,208,224,0.7);
+  white-space: nowrap;
+}
+.ov-tags span:not(:last-child)::after {
+  content: '•';
+  margin-left: 4px;
+  color: rgba(200,208,224,0.35);
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(107,117,148,0.4);
+  z-index: 5;
+}
+/* ✏️ CAMBIO CSS-22: Barra de progreso en azul en lugar de rojo */
+.progress-fill {
+  height: 100%;
+  background: var(--cs-primary);
+}
+
+/* ── TOP 10 cards ── */
+.row-track-top10 {
+  gap: 0;
+}
+
+.card-top10 {
+  width: 18%;
+  min-width: 160px;
+  max-width: 260px;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* ✏️ CAMBIO CSS-23: Números del Top 10 con trazo en azul semitransparente en lugar de gris */
+.top10-number {
+  font-size: 9vw;
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 4px rgba(26,115,232,0.5);
+  user-select: none;
+  pointer-events: none;
+  margin-right: -14px;
+  flex-shrink: 0;
+  z-index: 1;
+  font-family: var(--cs-font);
+}
+
+.card-top10 .card-thumb {
+  flex: 1;
+  aspect-ratio: 2/3;
+  z-index: 2;
+}
+
+.card-top10 .card-thumb img {
+  object-position: center top;
+}
+
+.card-top10:hover {
+  transform: scale(1.3);
+  z-index: 100;
+}
+.card-top10:first-child { transform-origin: left center; }
+.card-top10:last-child  { transform-origin: right center; }
+
+/* ═══════════════════════════
+   FOOTER
+═══════════════════════════ */
+/* ✏️ CAMBIO CSS-24: Footer con fondo negro azulado y borde superior azul */
+.footer {
+  background: var(--cs-black);
+  color: var(--cs-muted);
+  padding: 50px 0 30px;
+  border-top: 1px solid rgba(26,115,232,0.2);
+}
+
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+.footer-contact {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--cs-muted);
+  margin-bottom: 28px;
+  transition: color 0.15s;
+}
+.footer-contact:hover { color: var(--cs-text); text-decoration: underline; }
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 20px;
+  margin-bottom: 28px;
+}
+.footer-links-grid a {
+  font-size: 0.78rem;
+  color: var(--cs-muted);
+  padding: 4px 0;
+  transition: color 0.15s;
+}
+.footer-links-grid a:hover { color: var(--cs-text); text-decoration: underline; }
+
+/* ✏️ CAMBIO CSS-25: Botón de idioma con borde azul */
+.footer-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--cs-primary);
+  border-radius: 4px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  color: var(--cs-primary);
+  cursor: pointer;
+  margin-bottom: 22px;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.footer-lang-btn:hover {
+  color: var(--cs-white);
+  background: var(--cs-primary);
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  color: var(--cs-muted);
+}
+
+/* ═══════════════════════════
+   RESPONSIVE
+═══════════════════════════ */
+@media (max-width: 1100px) {
+  .card { width: 20%; }
+  .top10-number { font-size: 11vw; }
+}
+
+@media (max-width: 800px) {
+  .nav-links    { display: none; }
+  .hero-content { max-width: 55%; bottom: 20%; }
+  .hero-desc    { -webkit-line-clamp: 2; font-size: 0.9rem; }
+  .card         { width: 25%; }
+  .card-top10   { width: 30%; }
+  .top10-number { font-size: 14vw; }
+  .footer-links-grid { grid-template-columns: repeat(2, 1fr); }
+  .btn-play, .btn-moreinfo { padding: 8px 16px; font-size: 0.88rem; }
+}
+
+@media (max-width: 550px) {
+  .hero-content  { max-width: 85%; bottom: 14%; }
+  .hero-desc     { display: none; }
+  .card          { width: 40%; }
+  .card-top10    { width: 50%; }
+  .hero-title-text { font-size: 2.2rem; }
+  .footer-links-grid { grid-template-columns: repeat(2, 1fr); font-size: 0.72rem; }
+}
+
+/* ═══════════════════════════
+   ANIMATIONS
+═══════════════════════════ */
+
+body { animation: bodyFade 0.4s ease; }
+@keyframes bodyFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.hero-content {
+  animation: heroEnter 0.7s cubic-bezier(0.25,0.46,0.45,0.94) 0.1s both;
+}
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.row:nth-child(1) .row-title { animation: rowFadeIn 0.5s ease 0.3s both; }
+.row:nth-child(2) .row-title { animation: rowFadeIn 0.5s ease 0.4s both; }
+.row:nth-child(3) .row-title { animation: rowFadeIn 0.5s ease 0.5s both; }
+.row:nth-child(4) .row-title { animation: rowFadeIn 0.5s ease 0.6s both; }
+.row:nth-child(5) .row-title { animation: rowFadeIn 0.5s ease 0.7s both; }
+.row:nth-child(6) .row-title { animation: rowFadeIn 0.5s ease 0.8s both; }
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.navbar {
+  animation: navSlide 0.4s ease both;
+}
+@keyframes navSlide {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ✏️ CAMBIO CSS-26: Animación de pulso en el botón play del hero al cargar */
+.btn-play {
+  animation: pulseBorder 3s ease-in-out 1.5s infinite;
+}
+@keyframes pulseBorder {
+  0%,100% { box-shadow: 0 4px 20px rgba(26,115,232,0.4); }
+  50%      { box-shadow: 0 4px 32px rgba(26,115,232,0.75), 0 0 0 4px rgba(26,115,232,0.15); }
+}
